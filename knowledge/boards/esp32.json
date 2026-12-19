@@ -1,0 +1,28 @@
+{
+  "id": "esp32",
+  "family": "esp32",
+  "name": "ESP32 DevKit (original ESP32)",
+  "short": "ESP32",
+  "aliases": ["esp32", "esp 32", "esp-32", "devkit", "wroom"],
+  "logic_voltage": 3.3,
+  "five_volt_pin": "VIN",
+  "sensor_power_pin": "3.3V",
+  "serial_baud": 115200,
+  "ide_board": "ESP32 Dev Module",
+  "bluetooth": {"mode": "builtin", "device_name": "Roboto_Car"},
+  "pins": {
+    "ENA": "13",
+    "ENB": "32",
+    "IN1": "27",
+    "IN2": "26",
+    "IN3": "25",
+    "IN4": "33",
+    "TRIG": "18",
+    "ECHO": "19",
+    "IR_LEFT": "34",
+    "IR_CENTER": "35",
+    "IR_RIGHT": "39"
+  },
+  "output_pins": ["ENA", "ENB", "IN1", "IN2", "IN3", "IN4", "TRIG"],
+  "input_pins": ["ECHO", "IR_LEFT", "IR_CENTER", "IR_RIGHT"]
+}

@@ -1,0 +1,40 @@
+{
+  "_comment": "Curated YouTube list. 'videos' is EMPTY on purpose: add only links you have watched and checked. Each entry: {\"title\": \"...\", \"url\": \"https://www.youtube.com/watch?v=...\", \"channel\": \"...\", \"boards\": [\"esp32\"] or \"all\"}. While 'videos' is empty, the chatbot shows a YouTube SEARCH link made from 'search' (never a made-up video link). {board_short} is replaced with ESP32, Uno or Nano.",
+  "topics": {
+    "basics": {
+      "title": "Beginner robotics basics",
+      "search": "{board_short} RC car project for beginners explained",
+      "videos": []
+    },
+    "arduino_setup": {
+      "title": "Install Arduino IDE and upload your first sketch",
+      "search": "{board_short} Arduino IDE setup and first upload for beginners",
+      "videos": []
+    },
+    "motors": {
+      "title": "L298N motor driver with {board_short}",
+      "search": "{board_short} L298N motor driver tutorial two DC motors",
+      "videos": []
+    },
+    "manual_voice": {
+      "title": "Bluetooth and voice controlled car with {board_short}",
+      "search": "{board_short} bluetooth voice controlled car tutorial",
+      "videos": []
+    },
+    "hc05": {
+      "title": "HC-05 Bluetooth module with {board_short}",
+      "search": "{board_short} HC-05 bluetooth module car tutorial",
+      "videos": []
+    },
+    "obstacle": {
+      "title": "Obstacle avoiding car with HC-SR04",
+      "search": "{board_short} obstacle avoiding robot car HC-SR04 tutorial",
+      "videos": []
+    },
+    "line": {
+      "title": "Line follower robot with IR sensors",
+      "search": "{board_short} line follower robot IR sensor tutorial",
+      "videos": []
+    }
+  }
+}

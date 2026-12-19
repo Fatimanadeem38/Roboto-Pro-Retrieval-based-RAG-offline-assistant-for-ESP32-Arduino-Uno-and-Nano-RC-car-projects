@@ -1,0 +1,55 @@
+{
+  "_comment": "Describes every wire in the car. Pin NUMBERS live in boards/*.json. Tables in the guides are built from this file, so the numbers can never disagree.",
+  "groups": {
+    "motor": {
+      "part_title": "L298N Pin",
+      "signals": ["ENA", "IN1", "IN2", "ENB", "IN3", "IN4"],
+      "extra_rows": [
+        {"part": "+12V", "connect": {"all": "Battery + (7-12V)"}, "function": "Motor power in"},
+        {"part": "GND", "connect": {"all": "Battery - AND board GND"}, "function": "Common ground (very important)"},
+        {"part": "+5V", "connect": {"esp32": "ESP32 VIN pin", "avr": "{{board_short}} 5V pin"}, "function": "Powers the board (see the notes)"},
+        {"part": "OUT1, OUT2", "connect": {"all": "Left motor"}, "function": "Left motor wires"},
+        {"part": "OUT3, OUT4", "connect": {"all": "Right motor"}, "function": "Right motor wires"}
+      ]
+    },
+    "ultrasonic": {
+      "part_title": "HC-SR04 Pin",
+      "signals": ["TRIG", "ECHO"],
+      "extra_rows": [
+        {"part": "VCC", "connect": {"esp32": "ESP32 VIN (5V) pin", "avr": "{{board_short}} 5V pin"}, "function": "Power (needs 5V)"},
+        {"part": "GND", "connect": {"all": "Board GND"}, "function": "Ground"}
+      ]
+    },
+    "ir": {
+      "part_title": "IR Sensor Pin",
+      "signals": ["IR_LEFT", "IR_CENTER", "IR_RIGHT"],
+      "extra_rows": [
+        {"part": "VCC (all 3 sensors)", "connect": {"esp32": "ESP32 3.3V pin", "avr": "{{board_short}} 5V pin"}, "function": "Power"},
+        {"part": "GND (all 3 sensors)", "connect": {"all": "Board GND"}, "function": "Ground"}
+      ]
+    },
+    "bluetooth": {
+      "part_title": "HC-05 Pin",
+      "signals": ["HC05_TX", "HC05_RX"],
+      "extra_rows": [
+        {"part": "VCC", "connect": {"avr": "{{board_short}} 5V pin"}, "function": "Power"},
+        {"part": "GND", "connect": {"avr": "Board GND"}, "function": "Ground"}
+      ]
+    }
+  },
+  "signals": {
+    "ENA": {"part": "ENA", "function": "Left motor speed (PWM)", "note": {"esp32": "Remove the ENA jumper", "avr": "Remove the ENA jumper. Must be a PWM pin"}},
+    "ENB": {"part": "ENB", "function": "Right motor speed (PWM)", "note": {"esp32": "Remove the ENB jumper", "avr": "Remove the ENB jumper. Must be a PWM pin"}},
+    "IN1": {"part": "IN1", "function": "Left motor direction A"},
+    "IN2": {"part": "IN2", "function": "Left motor direction B"},
+    "IN3": {"part": "IN3", "function": "Right motor direction A"},
+    "IN4": {"part": "IN4", "function": "Right motor direction B"},
+    "TRIG": {"part": "Trig", "function": "Sends the sound pulse"},
+    "ECHO": {"part": "Echo", "function": "Receives the echo (distance)", "note": {"esp32": "Needs a voltage divider (see warning)", "avr": "Connect directly"}},
+    "IR_LEFT": {"part": "OUT (left sensor)", "function": "Left line sensor"},
+    "IR_CENTER": {"part": "OUT (center sensor)", "function": "Center line sensor"},
+    "IR_RIGHT": {"part": "OUT (right sensor)", "function": "Right line sensor"},
+    "HC05_TX": {"part": "TXD", "function": "Phone data going into the board", "note": {"avr": "Connect directly"}},
+    "HC05_RX": {"part": "RXD", "function": "Board data going to the phone", "note": {"avr": "Needs a voltage divider (see warning)"}}
+  }
+}

@@ -1,0 +1,172 @@
+{% load static %}<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roboto — your RC car helper</title>
+  <meta name="description" content="Step-by-step help to build an RC car with ESP32, Arduino Uno or Nano. Free and works offline.">
+  <link rel="icon" type="image/png" href="{% static 'roboto/img/favicon.png' %}">
+  <meta name="theme-color" content="#EAEFFA">
+  <script>
+    try {
+      var t = localStorage.getItem("roboto-theme") ||
+        (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preload" href="{% static 'roboto/fonts/inter-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'roboto/fonts/plus-jakarta-sans-latin-800-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'roboto/app.css' %}">
+</head>
+<body>
+{% include "_icons.html" %}
+
+<div class="window" id="app" data-view="home">
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Topics and tools">
+    <div class="brand">
+      <img class="brand-icon" src="{% static 'roboto/img/logo-icon.png' %}" alt="" width="256" height="256"><span class="brand-name">robot<i>o</i></span>
+      <button class="ibtn only-mobile" id="closeSidebar" type="button" aria-label="Close menu"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="side-actions">
+      <button class="btn-new" id="newChat" type="button"><svg class="ic"><use href="#i-plus"/></svg>New chat</button>
+      <span class="round-btn" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+    </div>
+
+    <div class="side-scroll">
+      <div class="side-group" id="sessionGroup" hidden>
+        <h2 class="side-title">This chat</h2>
+        <div id="sessionList"></div>
+      </div>
+
+      <nav class="side-group" aria-label="Topics">
+        <h2 class="side-title">Learn &amp; build</h2>
+        {% for t in topics %}
+        <button class="nav-item" type="button" data-query="{{ t.query }}">
+          <svg class="ic"><use href="#i-{{ t.icon }}"/></svg><span>{{ t.label }}</span>
+        </button>
+        {% endfor %}
+      </nav>
+
+      <div class="side-group">
+        <h2 class="side-title">Tools</h2>
+        <button class="nav-item" type="button" data-open-panel="wiring"><svg class="ic"><use href="#i-map"/></svg><span>Wiring map</span></button>
+        <button class="nav-item" type="button" data-open-panel="pins"><svg class="ic"><use href="#i-chip"/></svg><span>Pin map</span></button>
+        <button class="nav-item" type="button" data-open-panel="code"><svg class="ic"><use href="#i-code"/></svg><span>Code files</span></button>
+      </div>
+    </div>
+
+    <div class="side-foot">
+      <div class="board-card"><svg class="ic"><use href="#i-chip"/></svg>
+        <div><b id="sideBoardName">Board</b><small id="sideBoardNote"></small></div>
+      </div>
+      <div class="offline"><svg class="ic"><use href="#i-wifioff"/></svg>Works offline · No account</div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="ibtn only-mobile" id="openSidebar" type="button" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="chat-title" id="chatTitle" aria-live="polite">
+        <b id="chatTitleText">Roboto</b><small id="chatTitleSub"></small>
+      </div>
+      <div class="top-actions">
+        <div class="seg" role="radiogroup" aria-label="Choose your board" id="boardSwitch"><i class="seg-pill" id="segPill"></i></div>
+        <button class="ibtn" id="panelBtn" type="button" aria-label="Open wiring and pin reference" title="Wiring, pins and code"><svg class="ic"><use href="#i-map"/></svg></button>
+        <button class="ibtn" id="themeBtn" type="button" aria-label="Switch light or dark mode"><svg class="ic"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <div class="scroll" id="scroll" tabindex="-1">
+      <!-- ---------- HOME ---------- -->
+      <section class="home" id="welcome" aria-label="Welcome">
+        <div class="home-blob" aria-hidden="true"></div>
+        <div class="home-copy">
+          <span class="pill rise" style="--i:0"><span class="dot"><svg class="ic"><use href="#i-sparkle"/></svg></span>Free for students · No internet needed</span>
+          <h1 class="rise" style="--i:1">Build your RC car,<br><span class="grad-text">one step at a time</span><span class="period">.</span></h1>
+          <p class="lead rise" style="--i:2">Ask Roboto for wiring tables, code that matches your pins, and quick fixes. Simple words, every time.</p>
+          <form class="composer big rise" style="--i:3" id="homeForm" autocomplete="off">
+            <svg class="ic spark"><use href="#i-sparkle"/></svg>
+            <label class="sr-only" for="homeMsg">Your question</label>
+            <input id="homeMsg" type="text" maxlength="{{ max_chars }}" placeholder="Ask about wiring, code, Bluetooth, sensors…" enterkeyhint="send" autocomplete="off">
+            <button class="send" type="submit" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+          </form>
+          <div class="chip-row rise" style="--i:4">
+            {% for t in topics|slice:":3" %}<button class="chip" type="button" data-query="{{ t.query }}"><svg class="ic"><use href="#i-{{ t.icon }}"/></svg>{{ t.label }}</button>{% endfor %}
+          </div>
+        </div>
+
+        <div class="stage rise" style="--i:2" id="stage" aria-hidden="true">
+          <div class="par par-robot" data-depth="8"><img class="robot" src="{% static 'roboto/img/robot-once.webp' %}" alt="" width="729" height="864"></div>
+        </div>
+
+        <div class="cap-row">
+          <div class="cap rise" style="--i:5"><span class="cap-ic c1"><svg class="ic"><use href="#i-phone"/></svg></span><div><b>Phone control</b><small>Drive from any Android phone</small></div></div>
+          <div class="cap rise" style="--i:6"><span class="cap-ic c2"><svg class="ic"><use href="#i-bt"/></svg></span><div><b>Voice control</b><small>Say forward, left, stop</small></div></div>
+          <div class="cap rise" style="--i:7"><span class="cap-ic c3"><svg class="ic"><use href="#i-radar"/></svg></span><div><b>Obstacle avoidance</b><small>Ultrasonic sensor logic</small></div></div>
+          <div class="cap rise" style="--i:8"><span class="cap-ic c4"><svg class="ic"><use href="#i-route"/></svg></span><div><b>Line following</b><small>Three IR sensors</small></div></div>
+        </div>
+      </section>
+
+      <!-- ---------- CHAT ---------- -->
+      <div class="chat-col">
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      </div>
+    </div>
+
+    <footer class="composer-wrap" id="composerWrap">
+      <div class="chat-col">
+        <div class="chips" id="chips" aria-label="Suggested questions"></div>
+        <form class="composer" id="form" autocomplete="off">
+          <span class="spark-badge"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          <label class="sr-only" for="msg">Your question</label>
+          <textarea id="msg" rows="1" maxlength="{{ max_chars }}" placeholder="Ask a follow-up…" enterkeyhint="send"></textarea>
+          <button class="send" id="sendBtn" type="submit" aria-label="Send"><svg class="ic"><use href="#i-send"/></svg></button>
+        </form>
+        <div class="composer-note"><span id="boardNote"></span> · Enter to send · Check wiring twice before connecting power</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============ REFERENCE PANEL ============ -->
+  <aside class="panel" id="panel" aria-label="Wiring, pins and code" aria-hidden="true">
+    <div class="panel-head">
+      <div><h2>Live reference</h2><small id="panelSub"></small></div>
+      <button class="ibtn" id="closePanel" type="button" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="seg full" role="tablist" id="panelTabs"><i class="seg-pill"></i>
+      <button role="tab" data-tab="wiring" class="on" type="button">Wiring</button>
+      <button role="tab" data-tab="pins" type="button">Pins</button>
+      <button role="tab" data-tab="code" type="button">Code</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+    <button class="btn-primary wide" id="openFullMap" type="button"><svg class="ic"><use href="#i-map"/></svg>Open full wiring map</button>
+  </aside>
+</div>
+
+<!-- ============ FULL WIRING MAP ============ -->
+<div class="modal" id="wiringModal" role="dialog" aria-modal="true" aria-labelledby="wiringTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="wiringTitle">Wiring map</h2>
+      <button class="ibtn" id="closeWiring" type="button" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="modal-sub" id="wiringSub"></p>
+    <div class="diagram-scroll" id="wiringDiagram"></div>
+    <div class="legend" id="wiringLegend"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+{{ boards|json_script:"boards-data" }}
+<script>window.ROBOTO = {defaultBoard: "{{ default_board }}", headUrl: "{% static 'roboto/img/robot-head.png' %}"};</script>
+<script src="{% static 'roboto/md.js' %}"></script>
+<script src="{% static 'roboto/diagram.js' %}"></script>
+<script src="{% static 'roboto/app.js' %}"></script>
+</body>
+</html>

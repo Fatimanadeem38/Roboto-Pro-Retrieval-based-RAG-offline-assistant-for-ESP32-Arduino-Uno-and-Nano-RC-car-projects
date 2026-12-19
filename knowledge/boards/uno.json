@@ -1,0 +1,31 @@
+{
+  "id": "uno",
+  "family": "avr",
+  "name": "Arduino Uno",
+  "short": "Uno",
+  "aliases": ["uno", "arduino uno", "atmega328", "r3"],
+  "logic_voltage": 5.0,
+  "five_volt_pin": "5V",
+  "sensor_power_pin": "5V",
+  "serial_baud": 9600,
+  "ide_board": "Arduino Uno",
+  "bluetooth": {"mode": "hc05", "baud": 9600, "device_name": "HC-05"},
+  "pwm_pins": ["3", "5", "6", "9", "10", "11"],
+  "pins": {
+    "ENA": "5",
+    "ENB": "6",
+    "IN1": "7",
+    "IN2": "8",
+    "IN3": "9",
+    "IN4": "10",
+    "TRIG": "11",
+    "ECHO": "12",
+    "IR_LEFT": "A0",
+    "IR_CENTER": "A1",
+    "IR_RIGHT": "A2",
+    "HC05_TX": "2",
+    "HC05_RX": "3"
+  },
+  "output_pins": ["ENA", "ENB", "IN1", "IN2", "IN3", "IN4", "TRIG", "HC05_RX"],
+  "input_pins": ["ECHO", "IR_LEFT", "IR_CENTER", "IR_RIGHT", "HC05_TX"]
+}

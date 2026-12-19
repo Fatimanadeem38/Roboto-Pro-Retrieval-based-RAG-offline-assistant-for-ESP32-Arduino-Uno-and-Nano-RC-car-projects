@@ -1,0 +1,582 @@
+[
+ {
+  "q": "how do i start this project",
+  "expect": "basics.getting_started",
+  "board": "esp32"
+ },
+ {
+  "q": "what components are needed to build the car",
+  "expect": "basics.parts_list",
+  "board": "esp32"
+ },
+ {
+  "q": "list of parts",
+  "expect": "basics.parts_list",
+  "board": "uno"
+ },
+ {
+  "q": "what is an esp32",
+  "expect": "basics.what_is_board",
+  "board": "esp32"
+ },
+ {
+  "q": "how to power the car with battery",
+  "expect": "basics.power",
+  "board": "esp32"
+ },
+ {
+  "q": "why do we connect all grounds together",
+  "expect": "basics.common_ground",
+  "board": "esp32"
+ },
+ {
+  "q": "what does pwm mean",
+  "expect": "basics.pwm",
+  "board": "esp32"
+ },
+ {
+  "q": "how to control speed of the motor",
+  "expect": "motors.speed",
+  "board": "esp32"
+ },
+ {
+  "q": "how does the l298n work",
+  "expect": "basics.h_bridge",
+  "board": "esp32"
+ },
+ {
+  "q": "difference between 3.3v and 5v",
+  "expect": "basics.logic_levels",
+  "board": "esp32"
+ },
+ {
+  "q": "how to make a voltage divider with resistors",
+  "expect": "basics.voltage_divider",
+  "board": "esp32"
+ },
+ {
+  "q": "how does bluetooth control work",
+  "expect": "basics.bluetooth_basics",
+  "board": "esp32"
+ },
+ {
+  "q": "what can you do",
+  "expect": "project.overview",
+  "board": "esp32"
+ },
+ {
+  "q": "give me one code for all features",
+  "expect": "mode.all_in_one",
+  "board": "esp32"
+ },
+ {
+  "q": "code upload failed",
+  "expect": "trouble.upload",
+  "board": "esp32"
+ },
+ {
+  "q": "board resets when motors start",
+  "expect": "trouble.reset",
+  "board": "esp32"
+ },
+ {
+  "q": "nano not uploading old bootloader",
+  "expect": "trouble.nano_bootloader",
+  "board": "nano"
+ },
+ {
+  "q": "is it safe to use lipo battery",
+  "expect": "safety.battery",
+  "board": "esp32"
+ },
+ {
+  "q": "how does a line follower work",
+  "expect": "line.overview",
+  "board": "esp32"
+ },
+ {
+  "q": "connect ir sensors",
+  "expect": "line.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "line following code",
+  "expect": "line.code",
+  "board": "esp32"
+ },
+ {
+  "q": "how to calibrate ir sensor",
+  "expect": "line.calibration",
+  "board": "esp32"
+ },
+ {
+  "q": "my car goes off the black line",
+  "expect": "line.fix",
+  "board": "esp32"
+ },
+ {
+  "q": "line follow logic left center right",
+  "expect": "line.logic",
+  "board": "esp32"
+ },
+ {
+  "q": "how do i control the car with my phone",
+  "expect": "manual.overview",
+  "board": "esp32"
+ },
+ {
+  "q": "how to connect hc-05 bluetooth",
+  "expect": "manual.wiring",
+  "board": "uno"
+ },
+ {
+  "q": "bluetooth wiring on esp32",
+  "expect": "manual.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "phone control code",
+  "expect": "manual.code",
+  "board": "esp32"
+ },
+ {
+  "q": "how to use voice commands",
+  "expect": "voice.setup",
+  "board": "esp32"
+ },
+ {
+  "q": "bluetooth not showing in phone",
+  "expect": "manual.fix_pairing",
+  "board": "esp32"
+ },
+ {
+  "q": "phone connected but car does not move",
+  "expect": "manual.fix_no_response",
+  "board": "esp32"
+ },
+ {
+  "q": "how to wire motor driver",
+  "expect": "motors.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "motor direction signals in1 in2",
+  "expect": "motors.logic",
+  "board": "esp32"
+ },
+ {
+  "q": "motor test code",
+  "expect": "motors.test_code",
+  "board": "esp32"
+ },
+ {
+  "q": "motor is rotating in opposite direction",
+  "expect": "motors.fix_direction",
+  "board": "esp32"
+ },
+ {
+  "q": "motors not running",
+  "expect": "motors.fix_not_moving",
+  "board": "esp32"
+ },
+ {
+  "q": "wheels are not turning",
+  "expect": "motors.fix_not_moving",
+  "board": "nano"
+ },
+ {
+  "q": "how does the car avoid obstacles",
+  "expect": "obstacle.overview",
+  "board": "esp32"
+ },
+ {
+  "q": "how to connect hc-sr04 sensor",
+  "expect": "obstacle.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "ultrasonic echo needs voltage divider",
+  "expect": "obstacle.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "obstacle avoidance logic",
+  "expect": "obstacle.logic",
+  "board": "esp32"
+ },
+ {
+  "q": "obstacle avoiding code",
+  "expect": "obstacle.code",
+  "board": "esp32"
+ },
+ {
+  "q": "make obstacle detection more accurate",
+  "expect": "obstacle.tuning",
+  "board": "esp32"
+ },
+ {
+  "q": "distance sensor shows zero",
+  "expect": "obstacle.fix",
+  "board": "esp32"
+ },
+ {
+  "q": "how to conect l298n motr drivr",
+  "expect": "motors.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "ultrasonik sensor wireing",
+  "expect": "obstacle.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "blutooth not showing in phone",
+  "expect": "manual.fix_pairing",
+  "board": "esp32"
+ },
+ {
+  "q": "how to make pasta",
+  "expect": "OFFTOPIC",
+  "board": "esp32"
+ },
+ {
+  "q": "who won the cricket match",
+  "expect": "OFFTOPIC",
+  "board": "esp32"
+ },
+ {
+  "q": "write a poem about love",
+  "expect": "OFFTOPIC",
+  "board": "uno"
+ },
+ {
+  "q": "what is the capital of france",
+  "expect": "OFFTOPIC",
+  "board": "nano"
+ },
+ {
+  "q": "which pins go to the motor driver",
+  "expect": "motors.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "how many wires from l298n to arduino",
+  "expect": "motors.wiring",
+  "board": "uno"
+ },
+ {
+  "q": "car is too slow how to increase speed",
+  "expect": "motors.speed",
+  "board": "esp32"
+ },
+ {
+  "q": "my left motor moves backward",
+  "expect": "motors.fix_direction",
+  "board": "esp32"
+ },
+ {
+  "q": "I connected everything but motors do nothing",
+  "expect": "motors.fix_not_moving",
+  "board": "esp32"
+ },
+ {
+  "q": "where to connect trig and echo",
+  "expect": "obstacle.wiring",
+  "board": "uno"
+ },
+ {
+  "q": "car hits the wall before stopping",
+  "expect": "obstacle.tuning",
+  "board": "esp32"
+ },
+ {
+  "q": "sensor always shows 0 cm",
+  "expect": "obstacle.fix",
+  "board": "esp32"
+ },
+ {
+  "q": "how does the car decide to turn when something is in front",
+  "expect": "obstacle.logic",
+  "board": "esp32"
+ },
+ {
+  "q": "give me the code for avoiding objects",
+  "expect": "obstacle.code",
+  "board": "nano"
+ },
+ {
+  "q": "how does the robot follow a black line",
+  "expect": "line.overview",
+  "board": "esp32"
+ },
+ {
+  "q": "where do i attach the three ir modules",
+  "expect": "line.wiring",
+  "board": "esp32"
+ },
+ {
+  "q": "car leaves the track at corners",
+  "expect": "line.fix",
+  "board": "esp32"
+ },
+ {
+  "q": "code for line tracking",
+  "expect": "line.code",
+  "board": "uno"
+ },
+ {
+  "q": "how to set up the ir sensor sensitivity",
+  "expect": "line.calibration",
+  "board": "esp32"
+ },
+ {
+  "q": "how do i pair my android with hc-05",
+  "expect": "manual.app_setup",
+  "board": "uno"
+ },
+ {
+  "q": "give me bluetooth control sketch",
+  "expect": "manual.code",
+  "board": "esp32"
+ },
+ {
+  "q": "can i use google voice to drive the car",
+  "expect": "voice.setup",
+  "board": "esp32"
+ },
+ {
+  "q": "iphone not working with car",
+  "expect": "basics.bluetooth_basics",
+  "board": "esp32"
+ },
+ {
+  "q": "cant see the car in bluetooth list",
+  "expect": "manual.fix_pairing",
+  "board": "esp32"
+ },
+ {
+  "q": "paired ok but pressing buttons does nothing",
+  "expect": "manual.fix_no_response",
+  "board": "esp32"
+ },
+ {
+  "q": "what battery should i use",
+  "expect": "basics.power",
+  "board": "esp32"
+ },
+ {
+  "q": "why is 3.3v important for esp32",
+  "expect": "basics.logic_levels",
+  "board": "esp32"
+ },
+ {
+  "q": "how to reduce 5v to 3.3v for echo pin",
+  "expect": "basics.voltage_divider",
+  "board": "esp32"
+ },
+ {
+  "q": "is it ok to connect usb and battery together",
+  "expect": "basics.power",
+  "board": "esp32"
+ },
+ {
+  "q": "upload error esp32 failed to connect",
+  "expect": "err.sync",
+  "board": "esp32"
+ },
+ {
+  "q": "car resets whenever it starts moving",
+  "expect": "trouble.reset",
+  "board": "esp32"
+ },
+ {
+  "q": "tell me a joke",
+  "expect": "OFFTOPIC",
+  "board": "esp32"
+ },
+ {
+  "q": "best football player in the world",
+  "expect": "OFFTOPIC",
+  "board": "uno"
+ },
+ {
+  "q": "solve 2x + 3 = 7",
+  "expect": "OFFTOPIC",
+  "board": "esp32"
+ },
+ {
+  "q": "what are the steps to begin building",
+  "expect": "basics.getting_started",
+  "board": "esp32"
+ },
+ {
+  "q": "tools and parts to buy for rc car",
+  "expect": "basics.parts_list",
+  "board": "uno"
+ },
+ {
+  "q": "explain h bridge",
+  "expect": "basics.h_bridge",
+  "board": "esp32"
+ },
+ {
+  "q": "what is ground and why connect it",
+  "expect": "basics.common_ground",
+  "board": "esp32"
+ },
+ {
+  "q": "how does the car go fast and slow",
+  "expect": "basics.pwm",
+  "board": "esp32"
+ },
+ {
+  "q": "how do i connect the ultrasonic module",
+  "expect": "obstacle.wiring",
+  "board": "nano"
+ },
+ {
+  "q": "obstacle sensor gives random numbers",
+  "expect": "obstacle.fix",
+  "board": "esp32"
+ },
+ {
+  "q": "how can i make the car stop earlier before obstacle",
+  "expect": "obstacle.tuning",
+  "board": "esp32"
+ },
+ {
+  "q": "sketch for line follower",
+  "expect": "line.code",
+  "board": "nano"
+ },
+ {
+  "q": "what do the left and right sensors decide in line follow",
+  "expect": "line.logic",
+  "board": "esp32"
+ },
+ {
+  "q": "bluetooth module wiring for uno",
+  "expect": "manual.wiring",
+  "board": "uno"
+ },
+ {
+  "q": "how do i give voice commands to the car",
+  "expect": "voice.setup",
+  "board": "esp32"
+ },
+ {
+  "q": "hc-05 not visible on my phone",
+  "expect": "manual.fix_pairing",
+  "board": "uno"
+ },
+ {
+  "q": "motors spin in opposite direction than expected",
+  "expect": "motors.fix_direction",
+  "board": "esp32"
+ },
+ {
+  "q": "how to connect in1 in2 in3 in4",
+  "expect": "motors.wiring",
+  "board": "nano"
+ },
+ {
+  "q": "is lithium battery dangerous",
+  "expect": "safety.battery",
+  "board": "esp32"
+ },
+ {
+  "q": "my nano says avrdude not in sync",
+  "expect": "trouble.nano_bootloader",
+  "board": "nano"
+ },
+ {
+  "q": "everything in one sketch",
+  "expect": "mode.all_in_one",
+  "board": "esp32"
+ },
+ {
+  "q": "what is the weather today",
+  "expect": "OFFTOPIC",
+  "board": "esp32"
+ },
+ {
+  "q": "translate this into french",
+  "expect": "OFFTOPIC",
+  "board": "nano"
+ },
+ {
+  "q": "All wiring details",
+  "expect": "wiring.all",
+  "board": "esp32"
+ },
+ {
+  "q": "wiring guidance",
+  "expect": "wiring.all",
+  "board": "esp32"
+ },
+ {
+  "q": "Show me complete circuit diagram",
+  "expect": "wiring.circuit",
+  "board": "esp32"
+ },
+ {
+  "q": "show cricuit",
+  "expect": "wiring.circuit",
+  "board": "esp32"
+ },
+ {
+  "q": "pinout",
+  "expect": "wiring.pinout",
+  "board": "esp32"
+ },
+ {
+  "q": "show all pins",
+  "expect": "wiring.pinout",
+  "board": "esp32"
+ },
+ {
+  "q": "How to improve battery life?",
+  "expect": "safety.battery_life",
+  "board": "esp32"
+ },
+ {
+  "q": "motor overheating",
+  "expect": "trouble.overheat",
+  "board": "esp32"
+ },
+ {
+  "q": "fatal error: BluetoothSerial.h: No such file or directory",
+  "expect": "err.header",
+  "board": "esp32"
+ },
+ {
+  "q": "avrdude: stk500_getsync() not in sync: resp=0x00",
+  "expect": "err.sync",
+  "board": "esp32"
+ },
+ {
+  "q": "Failed to connect to ESP32: Timed out waiting for packet header",
+  "expect": "err.sync",
+  "board": "esp32"
+ },
+ {
+  "q": "error downloading esp32 package, failed to install platform",
+  "expect": "err.package",
+  "board": "esp32"
+ },
+ {
+  "q": "Could not open port, access is denied",
+  "expect": "err.port_busy",
+  "board": "esp32"
+ },
+ {
+  "q": "no port shows in tools menu",
+  "expect": "err.no_port",
+  "board": "esp32"
+ },
+ {
+  "q": "sketch too big",
+  "expect": "err.too_big",
+  "board": "esp32"
+ }
+]
